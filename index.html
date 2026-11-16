@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef4e6">
+  <title>16 meses · Marzo 2027</title>
+  <style>
+    :root{--sky:#eef4e6;--sage:#6f8f62;--leaf:#4f7a45;--deep:#2f4a2b;--sun:#f4d35e;--lilac:#b79ad8;--petal:#f7c5d6;--ink:#2d3528;--muted:#66705e;--cream:#fffdf3;
+      --serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:hidden}
+    img{display:block;max-width:100%}button{font:inherit}
+    :focus-visible{outline:3px solid var(--leaf);outline-offset:4px}
+
+    .hero{position:relative;padding:80px 16px 40px;text-align:center;overflow:hidden}
+    .sun{position:absolute;top:-60px;right:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#fbe68f,var(--sun) 60%,transparent 62%);opacity:.8;animation:spin 40s linear infinite}
+    .sun::after{content:"";position:absolute;inset:-30px;border-radius:50%;background:repeating-conic-gradient(#f4d35e55 0 6deg,transparent 6deg 18deg)}
+    .kicker{margin:0;color:var(--leaf);font:800 12px var(--sans);letter-spacing:.3em;text-transform:uppercase}
+    h1{position:relative;margin:14px 0 10px;font:400 clamp(40px,7vw,74px)/1.05 var(--serif);color:var(--deep)}
+    .lead{position:relative;max-width:560px;margin:0 auto 26px;color:var(--muted);font:italic 19px/1.55 var(--serif)}
+    .water{position:relative;border:0;border-radius:999px;padding:14px 26px;background:var(--leaf);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 12px 28px #4f7a4555;transition:transform .2s}
+    .water:hover{transform:translateY(-3px)}
+
+    /* Jardín */
+    .garden{position:relative;width:min(1100px,100%);margin:0 auto;padding:30px 16px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 20px;align-items:end}
+    .plant{display:flex;flex-direction:column;align-items:center;cursor:zoom-in}
+    .bloom{position:relative;width:min(170px,38vw);aspect-ratio:1;transform:scale(.15);transition:transform 1s cubic-bezier(.3,1.5,.5,1)}
+    .petals{position:absolute;inset:-14%;border-radius:50%;background:
+      radial-gradient(circle at 50% 8%,var(--c) 0 16%,transparent 17%),radial-gradient(circle at 92% 50%,var(--c) 0 16%,transparent 17%),
+      radial-gradient(circle at 50% 92%,var(--c) 0 16%,transparent 17%),radial-gradient(circle at 8% 50%,var(--c) 0 16%,transparent 17%),
+      radial-gradient(circle at 20% 20%,var(--c) 0 15%,transparent 16%),radial-gradient(circle at 80% 20%,var(--c) 0 15%,transparent 16%),
+      radial-gradient(circle at 80% 80%,var(--c) 0 15%,transparent 16%),radial-gradient(circle at 20% 80%,var(--c) 0 15%,transparent 16%);
+      opacity:0;transform:rotate(-40deg);transition:opacity .8s .6s,transform 1.4s .6s}
+    .bloom img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid var(--cream);box-shadow:0 8px 20px #2f4a2b33;filter:grayscale(1) brightness(1.1);transition:filter 1s .5s}
+    .stem{width:6px;height:var(--h);background:linear-gradient(var(--leaf),var(--deep));border-radius:3px;position:relative;transform:scaleY(.1);transform-origin:bottom;transition:transform 1s}
+    .stem::before,.stem::after{content:"";position:absolute;width:34px;height:16px;background:var(--sage);border-radius:0 100% 0 100%;top:40%;left:5px;transform:rotate(-20deg)}
+    .stem::after{left:auto;right:5px;top:60%;border-radius:100% 0 100% 0;transform:rotate(20deg)}
+    .plant figcaption{margin-top:6px;font:italic 15px var(--serif);color:var(--muted);opacity:0;transition:opacity .6s 1.2s;text-align:center}
+    .soil{height:60px;margin-top:-4px;background:linear-gradient(#7a5a3c,#5b4129);border-radius:50% 50% 0 0/30px 30px 0 0}
+    body.bloomed .bloom{transform:scale(1)}
+    body.bloomed .stem{transform:scaleY(1)}
+    body.bloomed .petals{opacity:1;transform:rotate(0)}
+    body.bloomed .bloom img{filter:none}
+    body.bloomed .plant figcaption{opacity:1}
+    .plant:nth-child(2) .bloom,.plant:nth-child(2) .stem{transition-delay:.15s}.plant:nth-child(3) .bloom,.plant:nth-child(3) .stem{transition-delay:.3s}
+    .plant:nth-child(4) .bloom,.plant:nth-child(4) .stem{transition-delay:.45s}.plant:nth-child(5) .bloom,.plant:nth-child(5) .stem{transition-delay:.6s}
+    .plant:nth-child(6) .bloom,.plant:nth-child(6) .stem{transition-delay:.75s}.plant:nth-child(7) .bloom,.plant:nth-child(7) .stem{transition-delay:.9s}
+    .plant:nth-child(8) .bloom,.plant:nth-child(8) .stem{transition-delay:1.05s}
+    .drop{position:fixed;top:-20px;width:8px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#7fb4e0;pointer-events:none;z-index:30;animation:fall 1.2s linear forwards}
+    @keyframes fall{to{transform:translateY(110vh);opacity:.2}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .viewer{border:0;padding:0;background:transparent;max-width:92vw}
+    .viewer::backdrop{background:#2f4a2be0}
+    .viewer img{max-height:80vh;width:auto;margin:auto;border:10px solid var(--cream);border-radius:8px}
+    .viewer button{display:block;margin:14px auto 0;border:0;border-radius:999px;padding:10px 20px;background:var(--cream);cursor:pointer;font-weight:700}
+
+    /* Sobre de semillas */
+    .letter-sec{padding:90px 16px;background:var(--cream)}
+    .packet{width:min(720px,100%);margin:0 auto;border:2px solid var(--deep);border-radius:4px;background:#fffef6;box-shadow:10px 10px 0 var(--sage)}
+    .packet-top{display:flex;gap:18px;align-items:center;padding:22px 26px;border-bottom:2px dashed var(--deep);background:repeating-linear-gradient(45deg,#f2f7ea 0 12px,#fffef6 12px 24px)}
+    .packet-top .badge{flex:none;width:76px;height:76px;display:grid;place-items:center;border-radius:50%;background:var(--sun);font:400 30px var(--serif);color:var(--deep);border:2px solid var(--deep)}
+    .packet-top small{display:block;font:800 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--leaf)}
+    .packet-top h2{margin:2px 0 0;font:400 clamp(26px,4.5vw,38px)/1.1 var(--serif);color:var(--deep)}
+    .howto{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--deep);border-bottom:2px solid var(--deep)}
+    .howto div{padding:14px;background:#fffef6;text-align:center;font-size:13px;color:var(--muted)}
+    .howto b{display:block;font:400 20px var(--serif);color:var(--deep)}
+    .packet-body{padding:clamp(26px,5vw,48px)}
+    .packet-body p{margin:0 0 16px;font:18px/1.85 var(--serif)}
+    .sign{text-align:right;color:var(--leaf);font:italic 22px var(--serif)!important}
+    footer{padding:30px 16px 44px;text-align:center;color:var(--muted);font-size:13px;background:var(--cream)}
+
+    @media(max-width:760px){.garden{grid-template-columns:repeat(2,1fr)}.howto{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <p class="kicker">Marzo · 2027 · 16 meses</p>
+    <h1>Lo nuestro sigue floreciendo</h1>
+    <p class="lead">Llegó la primavera y este jardín necesita un poquito de agua. Riéguelo y mire lo que crece.</p>
+    <button class="water" type="button" id="regar">Regar el jardín 💧</button>
+  </header>
+
+  <main>
+    <div class="garden" id="jardin">
+      <figure class="plant" style="--h:120px"><div class="bloom" style="--c:#f7c5d6"><div class="petals"></div><img src="img/1.jpeg" alt="Recuerdo 1 de nosotros"></div><div class="stem"></div><figcaption>Un recuerdo bonito</figcaption></figure>
+      <figure class="plant" style="--h:170px"><div class="bloom" style="--c:#b79ad8"><div class="petals"></div><img src="img/2.jpeg" alt="Recuerdo 2 de nosotros"></div><div class="stem"></div><figcaption>Mi momento favorito</figcaption></figure>
+      <figure class="plant" style="--h:90px"><div class="bloom" style="--c:#f4d35e"><div class="petals"></div><img src="img/3.jpeg" alt="Recuerdo 3 de nosotros"></div><div class="stem"></div><figcaption>Juntitos</figcaption></figure>
+      <figure class="plant" style="--h:150px"><div class="bloom" style="--c:#f9a98b"><div class="petals"></div><img src="img/4.jpeg" alt="Recuerdo 4 de nosotros"></div><div class="stem"></div><figcaption>Un día para guardar</figcaption></figure>
+      <figure class="plant" style="--h:140px"><div class="bloom" style="--c:#b79ad8"><div class="petals"></div><img src="img/5.jpeg" alt="Recuerdo 5 de nosotros"></div><div class="stem"></div><figcaption>Siempre usted</figcaption></figure>
+      <figure class="plant" style="--h:100px"><div class="bloom" style="--c:#f7c5d6"><div class="petals"></div><img src="img/6.jpeg" alt="Recuerdo 6 de nosotros"></div><div class="stem"></div><figcaption>Otra aventura</figcaption></figure>
+      <figure class="plant" style="--h:175px"><div class="bloom" style="--c:#f9a98b"><div class="petals"></div><img src="img/7.jpeg" alt="Recuerdo 7 de nosotros"></div><div class="stem"></div><figcaption>Nuestra felicidad</figcaption></figure>
+      <figure class="plant" style="--h:125px"><div class="bloom" style="--c:#f4d35e"><div class="petals"></div><img src="img/8.jpeg" alt="Recuerdo 8 de nosotros"></div><div class="stem"></div><figcaption>Mi lugar favorito</figcaption></figure>
+    </div>
+    <div class="soil" aria-hidden="true"></div>
+
+    <section class="letter-sec">
+      <article class="packet">
+        <div class="packet-top"><div class="badge">16</div><div><small>Semillas de amor · Variedad “Nosotros”</small><h2>Para mi flor favorita</h2></div></div>
+        <div class="howto"><div><b>Sembrar</b>con paciencia</div><div><b>Regar</b>con cariño diario</div><div><b>Cosechar</b>toda la vida</div></div>
+        <div class="packet-body">
+          <p>Dieciséis meses, y cada vez que miro hacia atrás veo cuánto ha crecido lo nuestro. Empezó como una semillita: unas conversaciones, unas risas, unas ganas enormes de volver a verla.</p>
+          <p>Hoy es un jardín entero. Tiene días de sol y también días de lluvia, pero hasta la lluvia nos ha servido para crecer. Gracias por regarlo conmigo, con su paciencia, su ternura y su forma tan suya de cuidar.</p>
+          <p>Esta primavera quiero seguir sembrando: más planes, más aventuras, más mañanas tranquilas a su lado. Prometo no dejar que nada se marchite.</p>
+          <p>Feliz mesiversario, mi vida. Usted es la flor más bonita de mi jardín. La amo.</p>
+          <p class="sign">Su jardinero enamorado ♥</p>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer>Hecho especialmente para usted · Marzo 2027</footer>
+  <dialog class="viewer" id="visor"><img id="vimg" src="" alt=""><button type="button" id="cerrar">Cerrar</button></dialog>
+
+  <script>
+    const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('regar').onclick=function(){
+      if(!calma)for(let i=0;i<60;i++){const d=document.createElement('span');d.className='drop';d.style.left=Math.random()*100+'vw';
+        d.style.animationDelay=(Math.random()*.9)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
+      setTimeout(()=>{document.body.classList.add('bloomed');document.getElementById('jardin').scrollIntoView({behavior:calma?'auto':'smooth',block:'center'})},calma?0:500);
+      this.textContent='¡Floreció! 🌸';
+    };
+    const visor=document.getElementById('visor'),vimg=document.getElementById('vimg');
+    document.querySelectorAll('.plant').forEach(p=>{p.tabIndex=0;p.setAttribute('role','button');
+      const open=()=>{if(!document.body.classList.contains('bloomed')){document.getElementById('regar').click();return}
+        const i=p.querySelector('img');vimg.src=i.src;vimg.alt=i.alt;visor.showModal()};
+      p.onclick=open;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
+    document.getElementById('cerrar').onclick=()=>visor.close();visor.onclick=e=>{if(e.target===visor)visor.close()};
+  </script>
+</body>
+</html>
