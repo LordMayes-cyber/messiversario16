@@ -1,6 +1,6 @@
 # Dieciséis meses
 
-Lo nuestro sigue floreciendo.
+Un diente de león para soplar y pedir un deseo.
 
 Sitio: https://lordmayes-cyber.github.io/messiversario16/
 
